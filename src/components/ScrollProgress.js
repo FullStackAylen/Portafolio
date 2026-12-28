@@ -17,6 +17,7 @@ const SECTIONS = [
   { id: 'experience', labelKey: 'experience_title' },
   { id: 'skills', labelKey: 'skills' },
   { id: 'projects', labelKey: 'proyect' },
+  { id: 'team-projects', labelKey: 'team_projects' },
   { id: 'contact', labelKey: 'contact' },
 ];
 

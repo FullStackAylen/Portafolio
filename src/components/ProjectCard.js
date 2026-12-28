@@ -12,8 +12,8 @@ import ProjectCover from './ProjectCover';
  * estado draft honesto y jamás texto inventado (AGENTS.md §3).
  *
  * Toda la card es clickeable vía pseudo-elemento del link (stretched link):
- * un solo destino accesible al deploy. El botón "Ver más" se eleva por encima
- * del pseudo para poder expandir sin navegar.
+ * un solo destino accesible: el deploy o, si no hay, el repo. El botón "Ver más"
+ * se eleva por encima del pseudo para poder expandir sin navegar.
  *
  * El nombre del repo se deriva del `repository` del proyecto (dato real) para
  * cruzarlo con src/data/github.json. Los repos del propietario son privados:
@@ -87,7 +87,8 @@ function ProjectCard({ project, ghRepo }) {
         )}
 
         {/* Links = deploy de la app (decisión del propietario: los repos son
-            privados; el GitHub público se menciona en la sección Skills). */}
+            privados; el GitHub público se menciona en la sección Skills). Un
+            proyecto sin `link` tiene repo público y enlaza a él. */}
         <div className="project-card__actions">
           {hasStudy && (
             <button
@@ -102,11 +103,11 @@ function ProjectCard({ project, ghRepo }) {
           )}
           <a
             className="project-card__link button button--quiet"
-            href={project.link}
+            href={project.link || project.repository}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t('viewProj')}
+            {t(project.link ? 'viewProj' : 'viewCode')}
             <span className="visually-hidden">
               {` — ${project.name} (${t('opens_new_tab')})`}
             </span>

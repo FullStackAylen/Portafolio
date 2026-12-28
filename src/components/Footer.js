@@ -26,6 +26,7 @@ function Footer() {
             <li><a href="#about">{t('about')}</a></li>
             <li><a href="#skills">{t('skills')}</a></li>
             <li><a href="#projects">{t('proyect')}</a></li>
+            <li><a href="#team-projects">{t('team_projects')}</a></li>
             <li><a href="#contact">{t('contact')}</a></li>
           </ul>
         </nav>

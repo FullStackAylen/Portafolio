@@ -85,3 +85,60 @@ export const projects = [
     }
   }
 ];
+
+// Proyectos hechos en equipo: el rol describe solo la parte del propietario.
+export const teamProjects = [
+  {
+    // Proyecto académico, sin deploy: la card enlaza al repo público.
+    id: 'jobbranch',
+    name: 'JobBranch — Job Search Platform',
+    descriptionKey: 'project_jobbranch',
+    repository: 'https://github.com/Octaviocossy/job-branch-uai',
+    caseStudy: {
+      problemKey: 'case_jobbranch_problem',
+      roleKey: 'case_jobbranch_role',
+      stack: [
+        'NestJS',
+        'Next.js',
+        'React',
+        'TypeScript',
+        'PostgreSQL',
+        'Drizzle ORM',
+        'Zod',
+        'TanStack Query',
+        'Tailwind CSS',
+        'Turborepo',
+        'Vitest'
+      ],
+      decisionsKey: 'case_jobbranch_decisions',
+      outcomeKey: 'case_jobbranch_outcome'
+    }
+  },
+  {
+    // Sin `link`: el backend del deploy (Render) ya no existe y la demo abre
+    // vacía. Al restaurarlo: https://app-mdw-2025.vercel.app/
+    id: 'altoque',
+    name: 'Altoque — Ordering Platform',
+    descriptionKey: 'project_altoque',
+    repository: 'https://github.com/calvoclucas/app-mdw-2025',
+    caseStudy: {
+      problemKey: 'case_altoque_problem',
+      roleKey: 'case_altoque_role',
+      stack: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'Redux Toolkit',
+        'Tailwind CSS',
+        'Node.js',
+        'Express',
+        'MongoDB',
+        'Mongoose',
+        'Firebase Authentication',
+        'Joi'
+      ],
+      decisionsKey: 'case_altoque_decisions',
+      outcomeKey: 'case_altoque_outcome'
+    }
+  }
+];

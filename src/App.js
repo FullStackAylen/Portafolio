@@ -11,6 +11,7 @@ import Contact from './components/Contact';
 import Skills from './components/Skills';
 import ScrollProgress from './components/ScrollProgress';
 import Footer from './components/Footer';
+import { projects, teamProjects } from './data/projects';
 import usePrefersReducedMotion from './hooks/usePrefersReducedMotion';
 import './i18n';
 
@@ -42,7 +43,18 @@ function App() {
           <About />
           <Experience />
           <Skills />
-          <Projects />
+          <Projects
+            id="projects"
+            projects={projects}
+            kickerKey="kicker_projects"
+            titleKey="proyect"
+          />
+          <Projects
+            id="team-projects"
+            projects={teamProjects}
+            kickerKey="kicker_team_projects"
+            titleKey="team_projects"
+          />
           <Contact />
         </main>
         <Footer />
