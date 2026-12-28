@@ -1,6 +1,7 @@
 import financeImage from '../Assets/projects/finance.webp';
 import samaritanaImage from '../Assets/projects/samaritana.webp';
 import fitlifeImage from '../Assets/projects/fitlife.webp';
+import uniplanImage from '../Assets/projects/uniplan.webp';
 import jobbranchImage from '../Assets/projects/jobbranch.webp';
 import altoqueImage from '../Assets/projects/altoque.webp';
 
@@ -92,6 +93,21 @@ export const projects = [
       ],
       decisionsKey: 'case_fitnessApp_decisions',
       outcomeKey: 'case_fitnessApp_outcome'
+    }
+  },
+  {
+    // Sin `repository`: el repo es privado y la card enlaza al deploy.
+    id: 'uniplan',
+    name: 'UniPlan — Academic Planner',
+    descriptionKey: 'project_uniplan',
+    image: { src: uniplanImage, width: 1280, height: 720 },
+    link: 'https://uniplan-gamma.vercel.app/',
+    caseStudy: {
+      problemKey: 'case_uniplan_problem',
+      roleKey: 'case_uniplan_role',
+      stack: ['React', 'TypeScript', 'React Router', 'date-fns', 'Jest', 'React Testing Library'],
+      decisionsKey: 'case_uniplan_decisions',
+      outcomeKey: 'case_uniplan_outcome'
     }
   }
 ];
