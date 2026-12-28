@@ -2,18 +2,19 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import '../styles/ProjectCard.css';
 import ProjectCover from './ProjectCover';
+import ProjectDialog from './ProjectDialog';
 
 /**
- * Card de proyecto estilo Netflix (N4): cover SVG generado, título, descripción
- * localizada y —si el snapshot de GitHub tiene el repo— meta real (lenguaje,
- * stars, último push). El case study completo está colapsado tras un botón
- * "Ver más" (aria-expanded) para que la card no quede larga (feedback del
- * propietario, 2026-10-14). Mientras `caseStudy` esté vacío se muestra el
+ * Card de proyecto estilo Netflix (N4): captura real de la app (o cover SVG si
+ * todavía no hay imagen), título, descripción localizada y —si el snapshot de
+ * GitHub tiene el repo— meta real (lenguaje, stars, último push). El case study
+ * completo se abre en un popup (ProjectDialog) para que la card no quede larga
+ * (feedback del propietario). Mientras `caseStudy` esté vacío se muestra el
  * estado draft honesto y jamás texto inventado (AGENTS.md §3).
  *
  * Toda la card es clickeable vía pseudo-elemento del link (stretched link):
  * un solo destino accesible: el deploy o, si no hay, el repo. El botón "Ver más"
- * se eleva por encima del pseudo para poder expandir sin navegar.
+ * se eleva por encima del pseudo para poder abrir el popup sin navegar.
  *
  * El nombre del repo se deriva del `repository` del proyecto (dato real) para
  * cruzarlo con src/data/github.json. Los repos del propietario son privados:
@@ -21,7 +22,7 @@ import ProjectCover from './ProjectCover';
  */
 function ProjectCard({ project, ghRepo }) {
   const { t, i18n } = useTranslation();
-  const [expanded, setExpanded] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
   const cs = project.caseStudy || {};
   const hasStudy = Boolean(
     cs.problemKey || cs.roleKey || (cs.stack && cs.stack.length) || cs.decisionsKey || cs.outcomeKey
@@ -35,7 +36,19 @@ function ProjectCard({ project, ghRepo }) {
 
   return (
     <article className={hasStudy ? 'project-card' : 'project-card project-card--draft'}>
-      <ProjectCover project={project} language={ghRepo && ghRepo.language} />
+      {project.image ? (
+        <img
+          className="project-card__image"
+          src={project.image.src}
+          width={project.image.width}
+          height={project.image.height}
+          alt={t('project_image_alt', { name: project.name })}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <ProjectCover project={project} language={ghRepo && ghRepo.language} />
+      )}
 
       <div className="project-card__body">
         <h3 className="project-card__title">{project.name}</h3>
@@ -51,41 +64,6 @@ function ProjectCard({ project, ghRepo }) {
 
         {!hasStudy && <p className="project-card__note">{t('case_in_progress')}</p>}
 
-        {hasStudy && (
-          <dl className="project-card__fields" id={`case-${project.id}`} hidden={!expanded}>
-            {cs.roleKey && (
-              <>
-                <dt>{t('case_role')}</dt>
-                <dd>{t(cs.roleKey)}</dd>
-              </>
-            )}
-            {cs.stack && cs.stack.length > 0 && (
-              <>
-                <dt>{t('case_stack')}</dt>
-                <dd>{cs.stack.join(' · ')}</dd>
-              </>
-            )}
-            {cs.problemKey && (
-              <>
-                <dt>{t('case_problem')}</dt>
-                <dd>{t(cs.problemKey)}</dd>
-              </>
-            )}
-            {cs.decisionsKey && (
-              <>
-                <dt>{t('case_decisions')}</dt>
-                <dd>{t(cs.decisionsKey)}</dd>
-              </>
-            )}
-            {cs.outcomeKey && (
-              <>
-                <dt>{t('case_outcome')}</dt>
-                <dd>{t(cs.outcomeKey)}</dd>
-              </>
-            )}
-          </dl>
-        )}
-
         {/* Links = deploy de la app (decisión del propietario: los repos son
             privados; el GitHub público se menciona en la sección Skills). Un
             proyecto sin `link` tiene repo público y enlaza a él. */}
@@ -94,11 +72,11 @@ function ProjectCard({ project, ghRepo }) {
             <button
               type="button"
               className="project-card__more"
-              aria-expanded={expanded}
-              aria-controls={`case-${project.id}`}
-              onClick={() => setExpanded((open) => !open)}
+              aria-haspopup="dialog"
+              onClick={() => setDialogOpen(true)}
             >
-              {expanded ? t('case_less') : t('case_more')}
+              {t('case_more')}
+              <span className="visually-hidden">{` — ${project.name}`}</span>
             </button>
           )}
           <a
@@ -114,6 +92,10 @@ function ProjectCard({ project, ghRepo }) {
           </a>
         </div>
       </div>
+
+      {dialogOpen && (
+        <ProjectDialog project={project} onClose={() => setDialogOpen(false)} />
+      )}
     </article>
   );
 }

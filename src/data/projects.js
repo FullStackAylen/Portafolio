@@ -1,13 +1,21 @@
+import financeImage from '../Assets/projects/finance.webp';
+import samaritanaImage from '../Assets/projects/samaritana.webp';
+import fitlifeImage from '../Assets/projects/fitlife.webp';
+import jobbranchImage from '../Assets/projects/jobbranch.webp';
+import altoqueImage from '../Assets/projects/altoque.webp';
+
 // Proyectos reales del propietario (AGENTS.md §3). Los textos visibles
 // (descripción y case study) viven en src/locales/ vía claves i18n para
 // existir en ambos idiomas; acá solo quedan ids, links y stack (nombres
 // propios de tecnología, no traducibles).
 
+// Capturas reales de cada app; las pantallas con sesión usan datos de demo.
 export const projects = [
   {
     id: 'finance',
     name: 'FinanceApp — Personal Expense Manager',
     descriptionKey: 'project_finance',
+    image: { src: financeImage, width: 1280, height: 720 },
     link: 'https://financeapp-rho-nine.vercel.app/login',
     repository: 'https://github.com/FullStackAylen/FinanceApp',
     caseStudy: {
@@ -32,6 +40,7 @@ export const projects = [
     id: 'samaritana',
     name: 'Samaritana — E-commerce',
     descriptionKey: 'project_samaritana',
+    image: { src: samaritanaImage, width: 1280, height: 720 },
     link: 'https://frontend-blush-mu-29.vercel.app/tienda',
     repository: 'https://github.com/FullStackAylen/Samaritana.git', // URL real del repositorio (pendiente del propietario)
     caseStudy: {
@@ -62,6 +71,7 @@ export const projects = [
     id: 'fitnessApp',
     name: 'Kenko fitnessApp — Fitness Tracker',
     descriptionKey: 'project_fitnessApp',
+    image: { src: fitlifeImage, width: 1280, height: 720 },
     link: 'https://v0-fitnessapp-fitlife.vercel.app/login',
     repository: 'https://github.com/FullStackAylen/FitnessApp-FitLife.git', // URL real del repositorio (pendiente del propietario)
     caseStudy: {
@@ -93,6 +103,7 @@ export const teamProjects = [
     id: 'jobbranch',
     name: 'JobBranch — Job Search Platform',
     descriptionKey: 'project_jobbranch',
+    image: { src: jobbranchImage, width: 1158, height: 651 },
     repository: 'https://github.com/Octaviocossy/job-branch-uai',
     caseStudy: {
       problemKey: 'case_jobbranch_problem',
@@ -120,6 +131,7 @@ export const teamProjects = [
     id: 'altoque',
     name: 'Altoque — Ordering Platform',
     descriptionKey: 'project_altoque',
+    image: { src: altoqueImage, width: 1280, height: 720 },
     repository: 'https://github.com/calvoclucas/app-mdw-2025',
     caseStudy: {
       problemKey: 'case_altoque_problem',

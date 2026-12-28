@@ -1,0 +1,146 @@
+/* ProjectDialog — popup del case study sobre <dialog> nativo. */
+
+.project-dialog {
+  width: min(860px, calc(100vw - 2 * var(--space-4)));
+  max-width: none;
+  max-height: calc(100vh - 2 * var(--space-4));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;                    /* sin padding: distingue el click en el backdrop */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+}
+
+.project-dialog[open] {
+  animation: project-dialog-in var(--motion-base) var(--ease-out);
+}
+
+.project-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* La página de fondo no scrollea; el gutter evita el salto al ocultar la barra. */
+:root:has(.project-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.project-dialog__content {
+  position: relative;
+}
+
+.project-dialog__close {
+  position: sticky;
+  z-index: 1;
+  top: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 var(--space-3) -44px auto;   /* flota sobre la imagen sin ocupar lugar */
+  padding: 0;
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.project-dialog__close:hover {
+  background: var(--color-signal-deep);
+}
+
+.project-dialog__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.project-dialog__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.project-dialog__desc {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.project-dialog__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-instrument);
+}
+
+.project-dialog__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-dialog__tech {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-mono);
+  background: var(--color-surface-sunk);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.project-dialog__fields {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.project-dialog__text {
+  max-width: var(--measure);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.project-dialog__link {
+  align-self: flex-start;
+}
+
+@keyframes project-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open] {
+    animation: none;
+  }
+}

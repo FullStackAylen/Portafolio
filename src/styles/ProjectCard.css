@@ -27,6 +27,16 @@
   border-style: dashed;
 }
 
+.project-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--color-line);
+}
+
 .project-card__body {
   display: flex;
   flex-direction: column;
@@ -69,35 +79,8 @@
   color: var(--color-ink-muted);
 }
 
-.project-card__fields {
-  margin: 0;
-  display: grid;
-  gap: var(--space-2);
-}
-
-/* El `hidden` del HTML debe ganarle al display:grid de arriba (si no, el
-   case study expandido-colapsado quedaría siempre visible) */
-.project-card__fields[hidden] {
-  display: none;
-}
-
-.project-card__fields dt {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-instrument);
-}
-
-.project-card__fields dd {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-body);
-  line-height: 1.6;
-  color: var(--color-ink);
-}
-
-/* Fila de acciones: "Ver más" (toggle del case study) + link al deploy.
-   El botón vive por encima del stretched-link (z-index) para poder expandir
+/* Fila de acciones: "Ver más" (abre el popup del case study) + link al deploy.
+   El botón vive por encima del stretched-link (z-index) para poder abrirlo
    sin navegar; ambos son controles reales (AGENTS.md §7). */
 .project-card__actions {
   display: flex;
