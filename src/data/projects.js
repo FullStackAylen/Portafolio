@@ -18,11 +18,11 @@ export const projects = [
         'Expo SDK 57',
         'TypeScript',
         'Expo Router',
-        'AsyncStorage',
+        'Vercel Functions',
+        'PostgreSQL (Neon)',
         'SecureStore / Keychain / Keystore',
         'Jest',
-        'ESLint',
-        'Local-first Architecture'
+        'ESLint'
       ],
       decisionsKey: 'case_finance_decisions',
       outcomeKey: 'case_finance_outcome'
@@ -51,7 +51,7 @@ export const projects = [
         'ASP.NET Core Web API',
         '.NET 9',
         'Entity Framework Core',
-        'SQL Server',
+        'PostgreSQL',
         'Clean Architecture'
       ],
       decisionsKey: 'case_samaritana_decisions',
@@ -76,6 +76,7 @@ export const projects = [
         'Drizzle ORM',
         'Vercel Postgres (Neon)',
         'Auth.js v5',
+        'Google Gemini',
         'Vitest',
         'Playwright'
       ],
